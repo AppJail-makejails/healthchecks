@@ -33,4 +33,7 @@ RUN chmod +x /entrypoint.sh && \
 
 VOLUME ["/data"]
 
+COPY hcks.sh /usr/local/bin/hcks
+RUN chmod +x /usr/local/bin/hcks
+
 CMD ["/entrypoint.sh"]
