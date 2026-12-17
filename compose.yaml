@@ -1,0 +1,78 @@
+services:
+  healthchecks:
+    image: ghcr.io/appjail-makejails/healthchecks:15.1
+    restart: unless-stopped
+    ports:
+      - 8000:8000/tcp
+    volumes:
+      - /containers/healthchecks/data:/data
+    environment:
+      DEBUG: "False"
+      DEFAULT_FROM_EMAIL: ""
+      EMAIL_HOST: ""
+      EMAIL_HOST_PASSWORD: ""
+      EMAIL_HOST_USER: ""
+      SECRET_KEY: ""
+      SITE_ROOT: ""
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Healthchecks
+  description: Healthchecks is a cron job monitoring service. It listens for HTTP requests and email messages ("pings") from your cron jobs and scheduled tasks ("checks"). When a ping does not arrive on time, Healthchecks sends out alerts.
+  category: Monitoring
+  upstream_url: https://github.com/healthchecks/healthchecks
+  web_url: https://healthchecks.io
+  appjail: true
+  docs:
+    ports:
+      "8000": Web UI
+    volumes:
+      /data:
+        desc: Data directory (SQLite database, uploads)
+        level: primary
+    env:
+      DEBUG:
+        desc: 'Django debug mode: True or False (keep False in production)'
+        type: choice
+        level: advanced
+        options:
+          - "True"
+          - "False"
+      DEFAULT_FROM_EMAIL:
+        desc: From address for alert emails
+        type: string
+        level: advanced
+        optional: true
+      EMAIL_HOST:
+        desc: SMTP server for alerts
+        type: string
+        level: advanced
+        optional: true
+      EMAIL_HOST_PASSWORD:
+        desc: SMTP password
+        type: secret
+        level: advanced
+        optional: true
+      EMAIL_HOST_USER:
+        desc: SMTP username
+        type: string
+        level: advanced
+        optional: true
+      SECRET_KEY:
+        desc: Django secret key (generated if left empty)
+        type: secret
+        level: primary
+      SITE_ROOT:
+        desc: Public address of this instance, used for ping URLs and email links, e.g. http://192.168.1.10:8000
+        type: public_url
+        level: primary
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced

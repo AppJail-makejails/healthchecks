@@ -38,6 +38,13 @@ $ appjail oci run -Pd \
 
 ### Environment (OCI image)
 
+* `DEBUG` (default: `False`): Django debug mode: True or False (keep False in production)
+* `DEFAULT_FROM_EMAIL` (optional): From address for alert emails
+* `EMAIL_HOST` (optional): SMTP server for alerts
+* `EMAIL_HOST_PASSWORD` (optional): SMTP password
+* `EMAIL_HOST_USER` (optional): SMTP username
+* `SECRET_KEY` (optional): Django secret key (generated if left empty)
+* `SITE_ROOT` (optional): Public address of this instance, used for ping URLs and email links, e.g. http://192.168.1.10:8000
 * `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 * `UMASK` (default: `0022`): Override default umask setting.
